@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>froost._.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0a0a0a;
+    font-family:'Space Grotesk', sans-serif;
+    color:white;
+    overflow:hidden;
+}
+
+/* fundo cyber */
+body::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background: radial-gradient(circle, #ffffff10 1px, transparent 1px);
+    background-size:30px 30px;
+    animation:move 20s linear infinite;
+    opacity:0.15;
+}
+
+@keyframes move{
+    from{transform:translate(0,0);}
+    to{transform:translate(-120px,-120px);}
+}
+
+/* loading inicial */
+.loading{
+    position:fixed;
+    inset:0;
+    background:#0a0a0a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Anton', sans-serif;
+    font-size:20px;
+    letter-spacing:2px;
+    animation:fadeOut 1.5s forwards;
+    animation-delay:1.2s;
+    z-index:10;
+}
+
+@keyframes fadeOut{
+    to{opacity:0; visibility:hidden;}
+}
+
+/* card */
+.card{
+    background:#141414;
+    padding:40px;
+    border-radius:20px;
+    width:340px;
+    text-align:center;
+    box-shadow:0 0 50px rgba(255,255,255,0.05);
+    z-index:1;
+    animation:enter 1s ease;
+}
+
+@keyframes enter{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.foto{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:3px solid #333;
+    object-fit:cover;
+}
+
+/* GLITCH forte */
+h1{
+    font-family:'Anton', sans-serif;
+    font-size:32px;
+    position:relative;
+    margin:10px 0;
+}
+
+h1::before,
+h1::after{
+    content:"froost._.";
+    position:absolute;
+    left:0;
+    width:100%;
+}
+
+h1::before{
+    color:#ff004c;
+    animation:glitch 1.5s infinite;
+}
+
+h1::after{
+    color:#00fff2;
+    animation:glitch 1.5s infinite reverse;
+}
+
+@keyframes glitch{
+    0%{transform:translate(0);}
+    20%{transform:translate(-2px,2px);}
+    40%{transform:translate(2px,-2px);}
+    60%{transform:translate(-1px,1px);}
+    80%{transform:translate(1px,-1px);}
+    100%{transform:translate(0);}
+}
+
+.texto{
+    color:#b5b5b5;
+    font-size:14px;
+    line-height:1.7;
+    margin:15px 0;
+}
+
+.botao{
+    display:block;
+    padding:14px;
+    margin-top:10px;
+    border-radius:12px;
+    text-decoration:none;
+    color:white;
+    background:#1a1a1a;
+    border:1px solid #333;
+    transition:0.2s;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.botao:hover{
+    box-shadow:0 0 20px rgba(255,0,100,0.4);
+    transform:scale(1.03);
+}
+</style>
+</head>
+
+<body>
+
+<div class="loading">CARREGANDO PERFIL...</div>
+
+<div class="card">
+
+    <img class="foto" src="coringa.jpg" alt="Foto">
+
+    <h1>froost._.</h1>
+
+    <p class="texto">
+        Meu nome é Kauan, curto jogar Bed Wars no Roblox e vivo nesse estilo street e competitivo. 
+        Sou fã do Travis Scott, escuto bastante funk no dia a dia e curto tudo que tem vibe urbana e pesada. 
+        Sempre tentando evoluir no game e na vida, no meu próprio ritmo.
+    </p>
+
+    <a class="botao" onclick="cliqueSom()" href="https://www.instagram.com/kauan.7snts/" target="_blank">
+        📷 Instagram
+    </a>
+
+    <button class="botao" onclick="tocarMusica()">
+        🎧 Tocar música
+    </button>
+
+    <audio id="musica" loop>
+        <source src="musica.mp3" type="audio/mp3">
+    </audio>
+
+    <audio id="click">
+        <source src="https://www.myinstants.com/media/sounds/mouse-click.mp3">
+    </audio>
+
+</div>
+
+<script>
+function tocarMusica(){
+    document.getElementById("musica").play();
+}
+
+function cliqueSom(){
+    document.getElementById("click").play();
+}
+</script>
+
+</body>
+</html>
